@@ -1,0 +1,22 @@
+<form method="post">
+    {% csrf_token %}
+    <label><input type="radio" name="mode" value="auto" checked> 자동</label>
+    <label><input type="radio" name="mode" value="manual"> 수동</label>
+
+    <div id="manual-inputs" style="display:none;">
+        {% for i in "123456" %}
+            <input type="number" name="num{{ i }}" min="1" max="45">
+        {% endfor %}
+    </div>
+
+    <button type="submit">구매하기</button>
+</form>
+
+<script>
+document.querySelectorAll('input[name="mode"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        document.getElementById('manual-inputs').style.display =
+            this.value === 'manual' ? 'block' : 'none';
+    });
+});
+</script>

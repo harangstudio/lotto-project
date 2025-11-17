@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>당첨 확인</title>
+</head>
+<body>
+    <h1>{{ draw.draw_date }} 추첨 결과</h1>
+    <p>당첨 번호: {{ draw.numbers }} / 보너스: {{ draw.bonus_number }}</p>
+
+    <h2>내 티켓 결과</h2>
+    <ul>
+        {% for result in results %}
+            <li>{{ result.ticket.purchased_at|date:"Y-m-d H:i" }} - 번호: {{ result.ticket.numbers }} → {{ result.rank }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>내 로또 구매 내역</title>
+</head>
+<body>
+    <h1>내 로또 구매 내역</h1>
+    {% if tickets %}
+        <ul>
+            {% for ticket in tickets %}
+                <li>
+                    {{ ticket.purchased_at|date:"Y-m-d H:i" }} - 번호: {{ ticket.numbers }} {% if ticket.is_auto %}(자동){% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>아직 구매한 로또가 없습니다.</p>
+    {% endif %}
+    <a href="/lotto/buy/">로또 자동 구매하기</a>
+</body>
+</html>

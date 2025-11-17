@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>로또 구매 결과</title>
+</head>
+<body>
+    <h1>로또 구매 완료!</h1>
+    <p>선택된 번호: {{ numbers|join:", " }}</p>
+
+    <a href="{% url 'buy_lotto' %}">다시 구매하기</a> |
+    <a href="{% url 'my_tickets' %}">내 티켓 보기</a>
+</body>
+</html>

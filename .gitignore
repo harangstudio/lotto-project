@@ -1,0 +1,14 @@
+# 가상환경 제외
+venv/
+venv1/
+venv2/
+
+# 캐시 파일 제외
+__pycache__/
+*.pyc
+
+# DB 파일 제외
+db.sqlite3
+
+# 기타
+.env
